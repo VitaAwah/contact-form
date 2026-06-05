@@ -1,72 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link href="asset/css/style.css" rel="stylesheet">
+    <title>Bootstrap Form Validation</title>
 
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .error{
+            color:red;
+            font-size:14px;
+            margin-top:5px;
+        }
+
+        #result{
+            display:none;
+        }
+    </style>
 </head>
-
 <body>
 
-    <div class="form">
-        <h2>Contact form</h2>
-        <!-- Contact Form -->
-        <form id="" data-toggle="validator" data-focus="false" action="php/send_email.php" method="POST">
+<div class="container py-5">
 
-            <!-- Honeypot Field -->
-            <div style="display:none;">
-                <label for="honeypot">If you are a human, please leave this field blank:</label>
-                <input type="text" name="honeypot" id="honeypot">
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    Student Registration Form
+                </div>
+
+                <div class="card-body">
+
+                    <form id="studentForm">
+
+                        <div class="mb-3">
+                            <label>Name</label>
+                            <input type="text" name="name" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Email</label>
+                            <input type="email" name="email" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Phone</label>
+                            <input type="text" name="phone" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Gender</label>
+
+                            <select name="gender" class="form-select">
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                            Submit
+                        </button>
+
+                    </form>
+
+                </div>
+
             </div>
 
-            <div class="form-group">
-                <input type="text" name="name" class="form-control-input" id="cname" required>
-                <label class="label-control" for="cname">Name:</label>
-                <div class="help-block with-errors"></div>
+            <!-- Result Area -->
+            <div id="result" class="card mt-4 shadow">
+
+                <div class="card-header bg-success text-white">
+                    Submitted Information
+                </div>
+
+                <div class="card-body">
+
+                    <p><strong>Name:</strong> <span id="rname"></span></p>
+
+                    <p><strong>Email:</strong> <span id="remail"></span></p>
+
+                    <p><strong>Phone:</strong> <span id="rphone"></span></p>
+
+                    <p><strong>Gender:</strong> <span id="rgender"></span></p>
+
+                </div>
+
             </div>
-            <div class="form-group">
-                <input type="email" name="email" class="form-control-input" id="cemail" required>
-                <label class="label-control" for="cemail">Email:</label>
-                <div class="help-block with-errors"></div>
-            </div>
-            <div class="form-group">
-                <input type="text" name="subject" class="form-control-input" id="csubject" required>
-                <label class="label-control" for="csubject">Subject:</label>
-                <div class="help-block with-errors"></div>
-            </div>
-            <div class="form-group">
-                <textarea class="form-control-textarea" name="message" id="cmessage" required></textarea>
-                <label class="label-control" for="cmessage">Your message:</label>
-                <div class="help-block with-errors"></div>
-            </div>
-            <div class="form-group">
-                <button type="submit" class="form-control-submit-button">SUBMIT</button>
-            </div>
-            <div class="form-message">
-                <div id="cmsgSubmit" class="h3 text-center hidden"></div>
-            </div>
-        </form>
+
+        </div>
+
     </div>
 
-    <!-- Copyright -->
-    <div class="copyright">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <p class="p-small">Copyright © 2024 <strong id="yellow">FBeeP Research Group</strong> - All rights reserved</p>
-                    <p>Designed by: <a href="https://angubvuhventures.com">A&amp;A Developers</a></p>
-                </div> <!-- end of col -->
-            </div> <!-- enf of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of copyright -->
-    <!-- end of copyright -->
+</div>
 
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-    <!-- Scripts -->
-    <script src="js/jquery.min.js"></script> <!-- jQuery for Bootstrap's JavaScript plugins -->
+<!-- jQuery Validation -->
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+
+<script>
+
+$(document).ready(function(){
+
+    $("#studentForm").validate({
+
+        rules:{
+            name:{
+                required:true,
+                minlength:3
+            },
+
+            email:{
+                required:true,
+                email:true
+            },
+
+            phone:{
+                required:true,
+                digits:true,
+                minlength:9
+            },
+
+            gender:{
+                required:true
+            }
+        },
+
+        messages:{
+            name:{
+                required:"Enter your name",
+                minlength:"Minimum 3 characters"
+            },
+
+            email:{
+                required:"Enter your email",
+                email:"Enter a valid email"
+            },
+
+            phone:{
+                required:"Enter your phone number",
+                digits:"Numbers only"
+            },
+
+            gender:{
+                required:"Select gender"
+            }
+        },
+
+        submitHandler:function(form){
+
+            let name = $("input[name='name']").val();
+            let email = $("input[name='email']").val();
+            let phone = $("input[name='phone']").val();
+            let gender = $("select[name='gender']").val();
+
+            $("#rname").text(name);
+            $("#remail").text(email);
+            $("#rphone").text(phone);
+            $("#rgender").text(gender);
+
+            $("#result").slideDown();
+
+            form.reset();
+
+            return false;
+        }
+    });
+
+});
+
+</script>
 
 </body>
-
 </html>
